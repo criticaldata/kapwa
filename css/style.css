@@ -680,3 +680,132 @@ html.translated-ltr .nav-links a, html.translated-rtl .nav-links a { font-size: 
 .nav.is-compact .nav-links.is-open { display: flex; }
 .nav.is-compact .nav-links a { font-size: 1.05rem; }
 .nav.is-compact .lang { margin-left: auto; }
+
+/* ==========================================================
+   Conversation spark deck
+   ========================================================== */
+.deck {
+  margin-top: 2rem;
+  display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center;
+  padding: clamp(2rem, 4vw, 3.2rem);
+  background: var(--forest); color: var(--paper);
+}
+.deck h3 { font-size: clamp(1.7rem, 3vw, 2.3rem); color: var(--paper); margin-bottom: .4em; }
+.deck h3 em { color: #dcb86c; }
+.deck-intro p { color: rgba(243, 239, 231, .82); margin: 0 0 1.6rem; max-width: 30rem; }
+.spark-filters { display: flex; flex-wrap: wrap; gap: .5rem; }
+.deck .chip { color: var(--paper); border-color: rgba(243, 239, 231, .35); background: transparent; }
+.deck .chip:hover { border-color: var(--paper); }
+.deck .chip.is-on { background: var(--paper); color: var(--forest); border-color: var(--paper); }
+
+.spark-table { display: flex; flex-direction: column; align-items: center; gap: 1.6rem; }
+.spark-stack { position: relative; width: min(100%, 25rem); aspect-ratio: 5 / 3.4; }
+/* two cards peeking out underneath */
+.spark-stack::before, .spark-stack::after {
+  content: ""; position: absolute; inset: 0;
+  background: var(--paper-2); border: 1px solid rgba(32, 35, 31, .12);
+}
+.spark-stack::before { transform: rotate(-4deg) translate(-6px, 6px); opacity: .55; }
+.spark-stack::after { transform: rotate(2.5deg) translate(5px, 3px); opacity: .8; }
+.spark-cards { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; z-index: 1; }
+.spark-cards .spark-card {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: 1.5rem 1.7rem 1.6rem;
+  background: var(--white); color: var(--ink);
+  border: 1px solid var(--line); border-top: 4px solid var(--green);
+  box-shadow: 0 22px 40px -24px rgba(0, 0, 0, .55);
+  visibility: hidden; opacity: 0;
+}
+.spark-card[data-theme="trust"] { border-top-color: var(--terra); }
+.spark-card[data-theme="ai"] { border-top-color: var(--gold); }
+.spark-card p { margin: 0; font-family: var(--serif); font-size: clamp(1.3rem, 2.3vw, 1.65rem); line-height: 1.28; letter-spacing: -.01em; }
+.spark-theme { font-size: .72rem; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; color: var(--green); }
+.spark-card[data-theme="trust"] .spark-theme { color: var(--terra); }
+.spark-card[data-theme="ai"] .spark-theme { color: var(--gold); }
+.spark-card.is-top { visibility: visible; opacity: 1; animation: spark-in .55s var(--ease) both; }
+.spark-card.is-leaving { visibility: visible; opacity: 1; z-index: 2; animation: spark-out .5s var(--ease) both; }
+@keyframes spark-in { from { opacity: 0; transform: translateY(10px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes spark-out { to { opacity: 0; transform: translate(-60%, -8%) rotate(-14deg); } }
+.spark-actions { display: flex; align-items: center; gap: 1.2rem; flex-wrap: wrap; justify-content: center; }
+.deck .btn { background: #dcb86c; border-color: #dcb86c; color: var(--ink); }
+.deck .btn:hover { background: var(--paper); border-color: var(--paper); color: var(--ink); }
+.spark-note { font-family: var(--serif); font-style: italic; color: rgba(243, 239, 231, .75); }
+@media (max-width: 960px) {
+  .deck { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spark-card.is-top, .spark-card.is-leaving { animation: none; }
+  .spark-card.is-leaving { visibility: hidden; }
+}
+
+/* ==========================================================
+   Sky by time of day (data-sky set in js/main.js)
+   Text stays dark on light in every sky, so nothing gets hard to read.
+   ========================================================== */
+.hero { transition: background 2s var(--ease); }
+.hero::before { transition: background 2s var(--ease), top 2s var(--ease); }
+.hero[data-sky="dawn"] { background: linear-gradient(180deg, #f6e3d6 0%, #f5ebe1 45%, var(--paper) 85%); }
+.hero[data-sky="dawn"]::before { background: radial-gradient(closest-side, rgba(214, 132, 108, .2), rgba(214, 132, 108, 0)); }
+.hero[data-sky="dusk"] { background: linear-gradient(180deg, #efd6bd 0%, #f2e4d3 50%, var(--paper) 88%); }
+.hero[data-sky="dusk"]::before { top: 10%; background: radial-gradient(closest-side, rgba(145, 72, 57, .17), rgba(145, 72, 57, 0)); }
+.hero[data-sky="night"] { background: linear-gradient(180deg, #d9dde2 0%, #e3e3e1 50%, var(--paper) 90%); }
+.hero[data-sky="night"]::before { background: radial-gradient(closest-side, rgba(37, 52, 67, .13), rgba(37, 52, 67, 0)); }
+.hero[data-sky="dusk"] .hills .h1 { fill: #d6cdbd; }
+.hero[data-sky="night"] .hills .h1 { fill: #c3ccc8; }
+.hero[data-sky="night"] .hills .h2 { fill: #7f9589; }
+
+.sky-moon {
+  position: absolute; z-index: 1; top: clamp(5.5rem, 10vw, 7.5rem); right: clamp(1.5rem, 6vw, 6rem);
+  width: 46px; height: 46px; border-radius: 50%;
+  background: radial-gradient(circle at 38% 36%, #fffdf6, #efe7d2 70%);
+  box-shadow: 0 0 0 10px rgba(255, 253, 246, .25), 0 0 60px 18px rgba(255, 250, 232, .55);
+  opacity: 0; transform: translateY(14px); transition: opacity 2s var(--ease), transform 2s var(--ease);
+  pointer-events: none;
+}
+.hero[data-sky="night"] .sky-moon { opacity: 1; transform: none; }
+/* a crescent: the moon's shadow side */
+.sky-moon::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: #dde0e4; transform: translate(13px, -6px);
+}
+@media (max-width: 960px) { .sky-moon { width: 34px; height: 34px; } .sky-moon::after { transform: translate(10px, -5px); } }
+.consent-btn { margin-top: 1.6rem; }
+
+/* ==========================================================
+   Sound picker
+   ========================================================== */
+.sound-wrap { position: relative; flex-shrink: 0; }
+.sound-menu {
+  position: absolute; z-index: 60; top: calc(100% + .6rem); right: -.5rem;
+  min-width: 14.5rem; padding: .6rem;
+  background: var(--white); border: 1px solid var(--line);
+  box-shadow: 0 18px 40px -18px rgba(32, 35, 31, .35);
+  animation: toast-in .3s var(--ease) both;
+}
+.sound-menu[hidden] { display: none; }
+.sound-menu-title { margin: .2rem .6rem .5rem; font-size: .72rem; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.sound-menu button {
+  display: flex; align-items: center; gap: .7rem; width: 100%;
+  padding: .6rem .7rem; border: 0; background: transparent; color: var(--ink);
+  font: inherit; font-size: .95rem; text-align: left; cursor: pointer;
+}
+.sound-menu button:hover, .sound-menu button:focus-visible { background: rgba(159, 180, 167, .22); outline: none; }
+.sound-menu .dot { width: .65rem; height: .65rem; border-radius: 50%; border: 1.5px solid var(--sage); flex-shrink: 0; }
+.sound-menu [aria-checked="true"] { font-weight: 650; }
+.sound-menu [aria-checked="true"] .dot { background: var(--green); border-color: var(--green); }
+.sound-menu [data-scene="off"] { margin-top: .3rem; border-top: 1px solid var(--line); color: var(--muted); }
+
+/* KAPWA acronym in the hero definition */
+.definition .acronym { font-weight: 400; white-space: normal; }
+.definition .acronym b { font-weight: 700; color: var(--terra); font-style: normal; }
+
+/* moderators in the Join section */
+.moderators {
+  margin-top: 2.6rem; padding-top: 1.6rem;
+  border-top: 1px solid rgba(243, 239, 231, .3);
+}
+.moderators-label { margin: 0 0 .8rem; font-size: .75rem; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; color: rgba(243, 239, 231, .75); }
+.moderators ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .6rem 2rem; }
+.moderators li { font-family: var(--serif); font-size: 1.45rem; color: var(--paper); letter-spacing: -.01em; }
+.moderators-note { margin: .9rem 0 0; color: rgba(243, 239, 231, .8); font-size: .95rem; max-width: 34rem; }

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Consent form · KAPWA</title>
+  <meta name="description" content="A printable consent form for the two people making a KAPWA story together, and a parent or guardian for anyone under 18.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 58C14 46 10 28 32 6c22 22 18 40 0 52z' fill='%235f7f5a'/%3E%3Cpath d='M32 56V18' stroke='%23eef2ea' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    body { background: var(--paper-2); }
+    .sheet {
+      max-width: 860px; margin: 2.5rem auto 4rem; padding: clamp(2rem, 6vw, 4rem);
+      background: var(--paper); border: 1px solid var(--line);
+    }
+    .sheet-top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 2.4rem; }
+    .back { font-weight: 700; color: var(--ink); text-decoration: none; font-size: .95rem; }
+    .print { font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer; padding: .5rem 1.1rem; border: 1px solid var(--line); background: transparent; color: var(--ink); }
+    .print:hover { background: rgba(157,179,154,.2); }
+    .sheet h1 { font-size: clamp(2.2rem, 5.5vw, 3.2rem); font-weight: 400; margin-bottom: .25em; }
+    .lead { font-size: 1.05rem; color: var(--muted); max-width: 44rem; }
+    .part { margin-top: 2.2rem; padding-top: 1.4rem; border-top: 1px solid var(--line); break-inside: avoid; }
+    .part h2 { font-size: 1.55rem; margin: 0 0 .35em; display: flex; gap: .7rem; align-items: baseline; }
+    .part h2 .n { font-family: var(--sans); font-size: .78rem; font-weight: 750; letter-spacing: .14em; color: var(--terra); }
+    .part > p { margin: 0 0 1rem; color: var(--muted); }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem 2.4rem; }
+    .who { font-size: .78rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; color: var(--green); margin-bottom: .5rem; }
+    .field { display: flex; align-items: flex-end; gap: .6rem; margin-bottom: .85rem; font-size: .95rem; }
+    .field span { white-space: nowrap; }
+    .field i { flex: 1; border-bottom: 1px solid rgba(32,35,31,.35); height: 1.5rem; }
+    .boxes { list-style: none; margin: 0; padding: 0; }
+    .boxes li { position: relative; padding-left: 1.9rem; margin-bottom: .55rem; font-size: .97rem; }
+    .boxes li::before { content: ""; position: absolute; left: 0; top: .2rem; width: 1.05rem; height: 1.05rem; border: 1.5px solid var(--green); border-radius: 2px; }
+    .boxes.round li::before { border-radius: 50%; }
+    .boxes small { color: var(--muted); }
+    .initials { display: flex; gap: 2.4rem; margin-top: 1rem; font-size: .92rem; }
+    .initials span { display: inline-flex; align-items: flex-end; gap: .5rem; }
+    .initials i { display: inline-block; width: 4.5rem; border-bottom: 1px solid rgba(32,35,31,.35); height: 1.4rem; }
+    .promise { background: var(--white); border: 1px solid var(--line); border-left: 3px solid var(--green); padding: 1.1rem 1.4rem; }
+    .promise p { margin: 0; }
+    .sig { margin-top: .4rem; }
+    .sig .field { margin-bottom: 1.3rem; }
+    .sheet-foot { margin-top: 2.4rem; padding-top: 1.2rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+    @media (max-width: 640px) { .two { grid-template-columns: 1fr; } .initials { flex-direction: column; gap: .8rem; } }
+    @media print {
+      @page { margin: 14mm; }
+      body { background: #fff; font-size: 11pt; }
+      body::before { display: none; }
+      .sheet { margin: 0; padding: 0; max-width: none; background: #fff; border: 0; }
+      .sheet-top { display: none; }
+      .sheet h1 { font-size: 22pt; }
+      .part { margin-top: 1.1rem; padding-top: .8rem; }
+      .part h2 { font-size: 14pt; }
+      .field { margin-bottom: .55rem; }
+      .sig .field { margin-bottom: .9rem; }
+      .promise { padding: .7rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <main class="sheet">
+    <div class="sheet-top">
+      <a class="back" href="index.html#care">← Back to KAPWA</a>
+      <div class="sheet-actions"><span data-lang-picker></span><button class="print" onclick="window.print()">Print this form</button></div>
+    </div>
+
+    <p class="eyebrow"><span class="notranslate" translate="no">KAPWA</span> consent form</p>
+    <h1>Making a story <em>together.</em></h1>
+    <p class="lead">Fill this in before you record anything. Each of you decides for yourself, and saying yes to recording does not mean saying yes to sharing. If either of you is under 18, a parent or guardian signs too.</p>
+
+    <section class="part">
+      <h2><span class="n">1</span> The two of us</h2>
+      <div class="two">
+        <div>
+          <p class="who">Person A</p>
+          <div class="field"><span>Name</span><i></i></div>
+          <div class="field"><span>Under 18?&nbsp;&nbsp;☐ Yes&nbsp;&nbsp;☐ No</span></div>
+          <div class="field"><span>Best way to reach me</span><i></i></div>
+        </div>
+        <div>
+          <p class="who">Person B</p>
+          <div class="field"><span>Name</span><i></i></div>
+          <div class="field"><span>Under 18?&nbsp;&nbsp;☐ Yes&nbsp;&nbsp;☐ No</span></div>
+          <div class="field"><span>Best way to reach me</span><i></i></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="part">
+      <h2><span class="n">2</span> Agree to record</h2>
+      <p>Tick everything you both agree to. Leave a box empty for a no.</p>
+      <ul class="boxes">
+        <li>Audio recording</li>
+        <li>Video</li>
+        <li>Photos</li>
+        <li>Written notes, quotes or a story written about us</li>
+        <li>Something we make together (a song, a drawing, a poem, a recipe…)</li>
+      </ul>
+      <div class="initials"><span>Person A initials <i></i></span><span>Person B initials <i></i></span></div>
+    </section>
+
+    <section class="part">
+      <h2><span class="n">3</span> Agree to share</h2>
+      <p>This is a separate choice. Pick one, then tick any limits you want.</p>
+      <ul class="boxes round">
+        <li>Share it on the public <span class="notranslate" translate="no">KAPWA</span> website</li>
+        <li>Share it only with the <span class="notranslate" translate="no">KAPWA</span> team and moderators <small>(not public)</small></li>
+        <li>Keep it private between the two of us</li>
+      </ul>
+      <p style="margin-top:1rem">If it's shared:</p>
+      <ul class="boxes">
+        <li>First names only</li>
+        <li>No names at all</li>
+        <li>Leave out our school, town and anything else that identifies us</li>
+        <li>No faces or voices; use only the words</li>
+        <li>Let us see it before it goes up</li>
+      </ul>
+      <div class="initials"><span>Person A initials <i></i></span><span>Person B initials <i></i></span></div>
+    </section>
+
+    <section class="part">
+      <h2><span class="n">4</span> Changing your mind</h2>
+      <div class="promise">
+        <p>Either of us can ask for the story to be taken down at any time, for any reason, without explaining why. A moderator (<span class="notranslate" translate="no">Sparsh Roy, Anthony Nguyen or Nishita Chavan</span>) will remove it.</p>
+      </div>
+    </section>
+
+    <section class="part sig">
+      <h2><span class="n">5</span> Signatures</h2>
+      <div class="two">
+        <div>
+          <div class="field"><span>Person A</span><i></i></div>
+          <div class="field"><span>Parent or guardian <small>(if under 18)</small></span><i></i></div>
+        </div>
+        <div>
+          <div class="field"><span>Person B</span><i></i></div>
+          <div class="field"><span>Parent or guardian <small>(if under 18)</small></span><i></i></div>
+        </div>
+      </div>
+      <div class="field" style="max-width:20rem"><span>Date</span><i></i></div>
+    </section>
+
+    <p class="sheet-foot"><span class="notranslate" translate="no">KAPWA · MIT Critical Data</span> · Keep a copy each. Your school may also ask you to use its own form.</p>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/translate.js"></script>
+</body>
+</html>

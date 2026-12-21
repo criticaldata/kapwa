@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>KAPWA · MIT Critical Data</title>
-  <meta name="description" content="KAPWA invites you to listen to someone unlike you and make something together: a story about flourishing, trust, or life with AI.">
+  <meta name="description" content="KAPWA (Knowledge, AI, and Peer Wellbeing across Ages) invites you to listen to someone unlike you and make something together: a story about flourishing, trust, or life with AI.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 58C14 46 10 28 32 6c22 22 18 40 0 52z' fill='%23416c5c'/%3E%3Cpath d='M32 56V18' stroke='%23f3efe7' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/style.css">
 </head>
@@ -30,10 +30,20 @@
       <a href="#join">Join</a>
     </nav>
     <div class="lang-host" data-lang-picker></div>
-    <button class="sound" id="sound" aria-pressed="false" title="Play soft forest sound">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10H4z"/><path class="wave" d="M16 9c1.5 1.5 1.5 4.5 0 6M18.5 6.5c3 3 3 8 0 11"/></svg>
-      <span class="sr-only">Toggle ambient sound</span>
-    </button>
+    <div class="sound-wrap">
+      <button class="sound" id="sound" aria-pressed="false" aria-haspopup="menu" aria-expanded="false" aria-controls="sound-menu" title="Play a calming sound">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10H4z"/><path class="wave" d="M16 9c1.5 1.5 1.5 4.5 0 6M18.5 6.5c3 3 3 8 0 11"/></svg>
+        <span class="sr-only">Ambient sound</span>
+      </button>
+      <div class="sound-menu" id="sound-menu" role="menu" aria-label="Ambient sound" hidden>
+        <p class="sound-menu-title">Background sound</p>
+        <button role="menuitemradio" aria-checked="false" data-scene="wind"><span class="dot" aria-hidden="true"></span>Forest wind &amp; chimes</button>
+        <button role="menuitemradio" aria-checked="false" data-scene="rain"><span class="dot" aria-hidden="true"></span>Rain</button>
+        <button role="menuitemradio" aria-checked="false" data-scene="stream"><span class="dot" aria-hidden="true"></span>Stream</button>
+        <button role="menuitemradio" aria-checked="false" data-scene="birds"><span class="dot" aria-hidden="true"></span>Birdsong</button>
+        <button role="menuitemradio" aria-checked="true" data-scene="off"><span class="dot" aria-hidden="true"></span>Off</button>
+      </div>
+    </div>
     <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">
       <span class="nav-toggle-label">Menu</span>
       <span class="bars" aria-hidden="true"><span></span><span></span></span>
@@ -48,6 +58,7 @@
 
     <!-- ===== Hero ===== -->
     <section class="hero" id="top">
+      <div class="sky-moon" aria-hidden="true"></div>
       <canvas class="motes" id="motes" aria-hidden="true"></canvas>
 
       <div class="hero-grid">
@@ -55,7 +66,7 @@
           <p class="eyebrow"><span class="notranslate" translate="no">MIT Critical Data&nbsp;·&nbsp;</span>Community project</p>
           <h1>Listen to someone<br><em>unlike you.</em></h1>
           <p class="lede">KAPWA is an invitation to sit with a person in your life whose world is different from yours, and make something together about flourishing, trust, or life with AI.</p>
-          <p class="definition"><span>kapwa</span> is a Filipino word for the self we share with others.</p>
+          <p class="definition"><span>kapwa</span> is a Filipino word for the self we share with others. It also stands for <span class="acronym notranslate" translate="no"><b>K</b>nowledge, <b>A</b>I, and <b>P</b>eer <b>W</b>ellbeing across <b>A</b>ges</span>.</p>
           <div class="hero-actions">
             <a class="btn" href="#invitation">Read the invitation</a>
             <a class="btn-link" href="prompt-sheet.html">Open the prompt sheet <span aria-hidden="true">↗</span></a>
@@ -216,6 +227,53 @@
         </div>
         <a class="btn" href="prompt-sheet.html">Open the prompt sheet</a>
       </div>
+
+      <div class="deck reveal" id="sparks">
+        <div class="deck-intro">
+          <h3>Not sure how to start? <em>Draw a card.</em></h3>
+          <p>One question to break the ice. Ask it, listen, then put the deck down and follow what you're curious about.</p>
+          <div class="spark-filters" role="group" aria-label="Pick a theme for the cards">
+            <button class="chip is-on" data-spark="all" aria-pressed="true">Any theme</button>
+            <button class="chip" data-spark="flourishing" aria-pressed="false">Flourishing</button>
+            <button class="chip" data-spark="trust" aria-pressed="false">Trust</button>
+            <button class="chip" data-spark="ai" aria-pressed="false">Life with AI</button>
+          </div>
+        </div>
+        <div class="spark-table">
+          <div class="spark-stack" aria-live="polite">
+            <ul class="spark-cards">
+            <li class="spark-card" data-theme="flourishing"><span class="spark-theme">Flourishing</span><p>What did a good day look like when you were my age?</p></li>
+            <li class="spark-card" data-theme="flourishing"><span class="spark-theme">Flourishing</span><p>Who taught you something you still use every week?</p></li>
+            <li class="spark-card" data-theme="flourishing"><span class="spark-theme">Flourishing</span><p>What tradition would you hate to see disappear?</p></li>
+            <li class="spark-card" data-theme="flourishing"><span class="spark-theme">Flourishing</span><p>When did you last feel completely at home?</p></li>
+            <li class="spark-card" data-theme="flourishing"><span class="spark-theme">Flourishing</span><p>What would you tell your younger self to stop worrying about?</p></li>
+            <li class="spark-card" data-theme="flourishing"><span class="spark-theme">Flourishing</span><p>What does taking care of someone mean to you?</p></li>
+            <li class="spark-card" data-theme="flourishing"><span class="spark-theme">Flourishing</span><p>What do you hope my generation keeps?</p></li>
+            <li class="spark-card" data-theme="flourishing"><span class="spark-theme">Flourishing</span><p>What's something small that makes a day go well for you?</p></li>
+            <li class="spark-card" data-theme="trust"><span class="spark-theme">Trust</span><p>Who did you trust most growing up, and why them?</p></li>
+            <li class="spark-card" data-theme="trust"><span class="spark-theme">Trust</span><p>What did your parents get wrong about the future?</p></li>
+            <li class="spark-card" data-theme="trust"><span class="spark-theme">Trust</span><p>When did a stranger surprise you with kindness?</p></li>
+            <li class="spark-card" data-theme="trust"><span class="spark-theme">Trust</span><p>How do you decide whether something you hear is true?</p></li>
+            <li class="spark-card" data-theme="trust"><span class="spark-theme">Trust</span><p>Who do you go to for advice you can't look up?</p></li>
+            <li class="spark-card" data-theme="trust"><span class="spark-theme">Trust</span><p>Has a doctor, teacher or official ever earned your trust? How?</p></li>
+            <li class="spark-card" data-theme="trust"><span class="spark-theme">Trust</span><p>What made you stop trusting someone, or something?</p></li>
+            <li class="spark-card" data-theme="trust"><span class="spark-theme">Trust</span><p>What promise has someone kept to you for years?</p></li>
+            <li class="spark-card" data-theme="ai"><span class="spark-theme">Life with AI</span><p>What's the first piece of technology that amazed you?</p></li>
+            <li class="spark-card" data-theme="ai"><span class="spark-theme">Life with AI</span><p>When did a machine or app help you more than a person could?</p></li>
+            <li class="spark-card" data-theme="ai"><span class="spark-theme">Life with AI</span><p>What should a computer never decide for you?</p></li>
+            <li class="spark-card" data-theme="ai"><span class="spark-theme">Life with AI</span><p>Has technology ever gotten something about you wrong?</p></li>
+            <li class="spark-card" data-theme="ai"><span class="spark-theme">Life with AI</span><p>What would you want an AI to understand about your life?</p></li>
+            <li class="spark-card" data-theme="ai"><span class="spark-theme">Life with AI</span><p>What skill do you think should always stay human?</p></li>
+            <li class="spark-card" data-theme="ai"><span class="spark-theme">Life with AI</span><p>If you could ask an AI one question, what would it be?</p></li>
+            <li class="spark-card" data-theme="ai"><span class="spark-theme">Life with AI</span><p>What about the future worries you, and what doesn't?</p></li>
+            </ul>
+          </div>
+          <div class="spark-actions">
+            <button class="btn" id="spark-next" type="button">Draw another card</button>
+            <span class="spark-note">Then write your own.</span>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- ===== 03 Research projects ===== -->
@@ -267,7 +325,7 @@
         </div>
         <div class="way reveal">
           <h3>Sharing circles</h3>
-          <p>Every few weeks the moderators host a live call. Each group says where it is and what it has learned. You choose when you'll have something to bring.</p>
+          <p>Every few weeks the moderators, <span class="notranslate" translate="no">Sparsh Roy, Anthony Nguyen and Nishita Chavan</span>, host a live call. Each group says where it is and what it has learned. You choose when you'll have something to bring.</p>
         </div>
         <div class="way reveal">
           <h3>A window, not a due date</h3>
@@ -304,6 +362,7 @@
           <p class="eyebrow">05 / Consent and care</p>
           <h2>Every story belongs to the people in it.</h2>
           <p class="side-note">Stories are shared on a public website, and many involve minors, family members or school staff. Before anything is recorded or posted, make sure of the following.</p>
+          <a class="btn consent-btn" href="consent-form.html">Print the consent form</a>
         </div>
         <ol class="steps">
           <li class="step reveal">
@@ -388,7 +447,7 @@
           <p class="theme-sub">High school teachers</p>
           <h3>You've designed this kind of work for decades.</h3>
           <p>Teachers know how to build an activity that students actually learn from, and they now teach alongside AI every day. We'd like a few teachers to help shape the story activity and tell us what we're missing.</p>
-          <p class="shaper-ask">If you teach, or know a teacher who might help, tell a moderator.</p>
+          <p class="shaper-ask">If you teach, or know a teacher who might help, tell one of the moderators: <span class="notranslate" translate="no">Sparsh Roy, Anthony Nguyen or Nishita Chavan</span>.</p>
         </article>
 
         <article class="shaper reveal">
@@ -429,6 +488,15 @@
           <a class="btn btn-paper" data-link="interestFormUrl" href="#">Fill in the interest form</a>
           <a class="btn-link btn-link-light" href="project-menu.html">See the project menu <span aria-hidden="true">↗</span></a>
           <a class="btn-link btn-link-light" data-link="submitStoryUrl" href="#">Share a finished story</a>
+        </div>
+        <div class="moderators">
+          <p class="moderators-label">Your moderators</p>
+          <ul class="notranslate" translate="no">
+            <li>Sparsh Roy</li>
+            <li>Anthony Nguyen</li>
+            <li>Nishita Chavan</li>
+          </ul>
+          <p class="moderators-note">They form the mixed teams, host the sharing calls, and take a story down whenever someone asks.</p>
         </div>
       </div>
     </section>
