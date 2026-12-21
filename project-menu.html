@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project menu · KAPWA</title>
+  <meta name="description" content="The six KAPWA projects on one page: three story themes and three research projects.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 58C14 46 10 28 32 6c22 22 18 40 0 52z' fill='%23416c5c'/%3E%3Cpath d='M32 56V18' stroke='%23f3efe7' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    body { background: var(--paper-2); }
+    .sheet {
+      max-width: 960px; margin: 2.5rem auto 4rem; padding: clamp(2rem, 5vw, 3.6rem);
+      background: var(--paper); border: 1px solid var(--line);
+    }
+    .sheet-top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 2.4rem; }
+    .back { font-weight: 700; color: var(--ink); text-decoration: none; font-size: .95rem; }
+    .print { font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer; padding: .5rem 1.1rem; border: 1px solid var(--line); background: transparent; color: var(--ink); }
+    .print:hover { border-color: var(--ink); }
+    .sheet h1 { font-size: clamp(2.4rem, 5.5vw, 3.4rem); letter-spacing: -.04em; margin-bottom: .3em; }
+    .sheet .lead { font-size: 1.12rem; color: var(--muted); max-width: 44rem; }
+    .group { margin-top: 2.6rem; }
+    .group-head { display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; border-bottom: 2px solid var(--ink); padding-bottom: .6rem; margin-bottom: 1.4rem; }
+    .group-head h2 { font-size: 1.9rem; margin: 0; letter-spacing: -.03em; }
+    .group-head p { margin: 0; color: var(--muted); font-size: .98rem; }
+    .menu { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+    .item { background: var(--white); border: 1px solid var(--line); padding: 1.4rem 1.4rem 1.2rem; display: flex; flex-direction: column; }
+    .item .kicker { font-size: .72rem; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; color: var(--terra); margin-bottom: .4rem; }
+    .item h3 { font-size: 1.55rem; margin-bottom: .2em; letter-spacing: -.02em; }
+    .item .q { font-family: var(--serif); font-style: italic; color: var(--green); font-size: 1.08rem; line-height: 1.4; margin-bottom: .7rem; }
+    .item p { font-size: .96rem; color: var(--muted); margin-bottom: .8rem; }
+    .fit { margin-top: auto; padding-top: .8rem; border-top: 1px solid var(--line); font-size: .9rem !important; color: var(--ink) !important; margin-bottom: 0 !important; }
+    .fit strong { font-weight: 700; }
+    .how { margin-top: 2.6rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; }
+    .how-box { padding: 1.4rem 1.6rem; border-left: 3px solid var(--green); background: var(--white); border-top: 1px solid var(--line); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .how-box h3 { font-size: 1.4rem; margin-bottom: .4em; }
+    .how-box p, .how-box li { font-size: .98rem; color: var(--muted); }
+    .how-box ol { padding-left: 1.2rem; margin: 0; }
+    .how-box li { margin-bottom: .3rem; }
+    .sheet-foot { margin-top: 2.4rem; padding-top: 1.2rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .95rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    @media (max-width: 820px) {
+      .menu, .how { grid-template-columns: 1fr; }
+    }
+    @media print {
+      @page { margin: 1.4cm; }
+      body { background: #fff; font-size: 10pt; }
+      .sheet { margin: 0; padding: 0; max-width: none; border: 0; background: #fff; }
+      .sheet-top { display: none; }
+      .sheet h1 { font-size: 26pt; }
+      .group { margin-top: 1.2rem; break-inside: avoid; }
+      .group-head h2 { font-size: 16pt; }
+      .menu { grid-template-columns: repeat(3, 1fr); gap: .6rem; }
+      .item { padding: .7rem .8rem; break-inside: avoid; }
+      .item h3 { font-size: 13pt; }
+      .item p, .item .q, .fit { font-size: 9pt !important; }
+      .how { grid-template-columns: 1fr 1fr; margin-top: 1.2rem; break-inside: avoid; }
+      .how-box p, .how-box li { font-size: 9pt; }
+    }
+  </style>
+</head>
+<body>
+  <main class="sheet">
+    <div class="sheet-top">
+      <a class="back" href="index.html">← Back to KAPWA</a>
+      <button class="print" onclick="window.print()">Print this menu</button>
+    </div>
+
+    <p class="eyebrow">KAPWA project menu</p>
+    <h1>Six ways in. <em>Pick what pulls at you.</em></h1>
+    <p class="lead">Everyone starts with a story: you and someone unlike you make something together on one of the three themes below. If you want more, you can also join one of the three research projects. Every team mixes high school students with other members of MIT Critical Data. No experience needed.</p>
+
+    <section class="group">
+      <div class="group-head">
+        <h2>Start here: the story themes</h2>
+        <p>Choose one, or more than one.</p>
+      </div>
+      <div class="menu">
+        <article class="item">
+          <span class="kicker">Flourishing as an Infrastructure</span>
+          <h3>Flourishing</h3>
+          <p class="q">What does living well mean to someone else?</p>
+          <p>Ask a person whose life is different from yours what flourishing means to them, then make something together about it. Stories from many ages and cultures will shape a template for designing systems that help people flourish.</p>
+          <p class="fit"><strong>Good fit if</strong> you're curious how other generations think about a good life.</p>
+        </article>
+        <article class="item">
+          <span class="kicker">Trust as an Infrastructure</span>
+          <h3>Trust</h3>
+          <p class="q">Who do people trust, and why?</p>
+          <p>Trust means something different to a grandparent in a nursing home than to a middle schooler. Collect a story about what trust means to someone, whether in people, institutions or machines.</p>
+          <p class="fit"><strong>Good fit if</strong> you've wondered why some people trust AI and others don't.</p>
+        </article>
+        <article class="item">
+          <span class="kicker">Stories and experiences with AI</span>
+          <h3>Life with AI</h3>
+          <p class="q">How are real people living with AI?</p>
+          <p>Gather a raw, honest story about someone's experience with AI, in health care or anywhere else. Together these stories show how attitudes change over time and across the world.</p>
+          <p class="fit"><strong>Good fit if</strong> you like listening and telling stories. This project also needs someone to help build its website.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="group">
+      <div class="group-head">
+        <h2>Go deeper: the research projects</h2>
+        <p>Open to anyone. Curiosity matters more than expertise.</p>
+      </div>
+      <div class="menu">
+        <article class="item">
+          <span class="kicker">Research</span>
+          <h3>SALAMIN</h3>
+          <p class="q">Who is behind the answer?</p>
+          <p>Trace a medical guideline or an AI answer back to the studies it rests on. Who were the patients? Who were the authors, and where are they from? You'd also check the tool's work by hand.</p>
+          <p class="fit"><strong>Good fit if</strong> you like asking "says who?" and digging through sources.</p>
+        </article>
+        <article class="item">
+          <span class="kicker">Research</span>
+          <h3>WorldMedQA</h3>
+          <p class="q">What does a health system think matters?</p>
+          <p>Medical exam questions from about 40 countries, in their original languages. Compare how often they cover women, children or older adults, and what that says about each country.</p>
+          <p class="fit"><strong>Good fit if</strong> you speak another language or love comparing countries.</p>
+        </article>
+        <article class="item">
+          <span class="kicker">Research</span>
+          <h3>QISSA</h3>
+          <p class="q">What does AI lose when it summarizes?</p>
+          <p>Give AI interviews from families in the Philippines, Mexico and India, in Tagalog, Spanish and Hindi, and see what the summaries invent or leave out.</p>
+          <p class="fit"><strong>Good fit if</strong> you're interested in language, culture or how AI makes mistakes.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="how">
+      <div class="how-box">
+        <h3>How it works</h3>
+        <ol>
+          <li>Fill in the interest form and tell us what draws you.</li>
+          <li>Moderators put you on a mixed team.</li>
+          <li>Bring what you've learned to a sharing call every few weeks. There are no deadlines, and you set your own pace.</li>
+        </ol>
+      </div>
+      <div class="how-box">
+        <h3>The form will ask</h3>
+        <ol>
+          <li>Which theme or project draws you, and why?</li>
+          <li>Who in your life would you want to talk with?</li>
+          <li>What do you hope to learn?</li>
+          <li>When do you think you could bring something to share?</li>
+        </ol>
+      </div>
+    </section>
+
+    <p class="sheet-foot">
+      <span>KAPWA · MIT Critical Data</span>
+      <span id="form-note">criticaldata.github.io/kapwa</span>
+    </p>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script>
+    (function () {
+      var url = (window.KAPWA_CONFIG || {}).interestFormUrl;
+      if (url) {
+        var note = document.getElementById("form-note");
+        note.textContent = "Interest form: ";
+        var a = document.createElement("a");
+        a.href = url; a.textContent = url; a.target = "_blank"; a.rel = "noopener";
+        note.appendChild(a);
+      }
+    })();
+  </script>
+</body>
+</html>

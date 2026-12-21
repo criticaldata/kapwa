@@ -9,6 +9,7 @@ It is a plain static site with no build step: HTML, CSS and a little JavaScript.
 ```
 index.html          the main page
 prompt-sheet.html   one-page printable prompt sheet (no script, a few examples)
+project-menu.html   printable menu of all six projects, to send with the interest form
 css/style.css       all styles
 js/config.js        links: interest form, story submission, the three sister sites
 js/stories.js       the stories shown in the garden
