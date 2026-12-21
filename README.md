@@ -45,6 +45,8 @@ Machine translation makes mistakes, and the note says so. Words that should neve
 
 ## Common edits
 
+**After changing CSS or JS,** bump the `?v=` number on the `css/style.css` and `js/…` links in all four HTML pages, so returning visitors get the new files instead of a cached copy.
+
 **Add a link.** Fill in the URLs in `js/config.js`. Any link left empty shows as "coming soon" on the page instead of breaking.
 
 **Add a story.** Add an entry to `js/stories.js`. The file explains each field and includes an example. Only add a story once both people in the pair have agreed to it being shown publicly. To withdraw a story, delete its entry.

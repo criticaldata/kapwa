@@ -741,35 +741,67 @@ html.translated-ltr .nav-links a, html.translated-rtl .nav-links a { font-size: 
 
 /* ==========================================================
    Sky by time of day (data-sky set in js/main.js)
-   Text stays dark on light in every sky, so nothing gets hard to read.
+   dawn and dusk stay light with dark text; night turns dark with light text.
    ========================================================== */
-.hero { transition: background 2s var(--ease); }
-.hero::before { transition: background 2s var(--ease), top 2s var(--ease); }
-.hero[data-sky="dawn"] { background: linear-gradient(180deg, #f6e3d6 0%, #f5ebe1 45%, var(--paper) 85%); }
-.hero[data-sky="dawn"]::before { background: radial-gradient(closest-side, rgba(214, 132, 108, .2), rgba(214, 132, 108, 0)); }
-.hero[data-sky="dusk"] { background: linear-gradient(180deg, #efd6bd 0%, #f2e4d3 50%, var(--paper) 88%); }
-.hero[data-sky="dusk"]::before { top: 10%; background: radial-gradient(closest-side, rgba(145, 72, 57, .17), rgba(145, 72, 57, 0)); }
-.hero[data-sky="night"] { background: linear-gradient(180deg, #d9dde2 0%, #e3e3e1 50%, var(--paper) 90%); }
-.hero[data-sky="night"]::before { background: radial-gradient(closest-side, rgba(37, 52, 67, .13), rgba(37, 52, 67, 0)); }
-.hero[data-sky="dusk"] .hills .h1 { fill: #d6cdbd; }
-.hero[data-sky="night"] .hills .h1 { fill: #c3ccc8; }
-.hero[data-sky="night"] .hills .h2 { fill: #7f9589; }
+.hero { transition: background 1.5s var(--ease); }
+.hero::before { transition: background 1.5s var(--ease), top 1.5s var(--ease); }
+.hero h1, .hero .lede, .hero .definition, .hero .eyebrow, .hero .btn-link,
+.hero-breath figcaption, .breath-caption { transition: color 1.5s var(--ease), border-color 1.5s var(--ease); }
+.hills path { transition: fill 1.5s var(--ease); }
+
+/* dawn: rose and peach */
+.hero[data-sky="dawn"] { background: linear-gradient(180deg, #efc9bd 0%, #f4dccf 40%, #f5e9df 75%, var(--paper) 100%); }
+.hero[data-sky="dawn"]::before { top: 5%; background: radial-gradient(closest-side, rgba(232, 150, 110, .35), rgba(232, 150, 110, 0)); }
+.hero[data-sky="dawn"] .hills .h1 { fill: #d7cdc0; }
+
+/* dusk: a low amber sun */
+.hero[data-sky="dusk"] { background: linear-gradient(180deg, #d9a98c 0%, #e8c3a2 35%, #f1dcc5 70%, var(--paper) 100%); }
+.hero[data-sky="dusk"]::before { top: 25%; background: radial-gradient(closest-side, rgba(214, 112, 64, .32), rgba(214, 112, 64, 0)); }
+.hero[data-sky="dusk"] .hills .h1 { fill: #c9b9a3; }
+.hero[data-sky="dusk"] .hills .h2 { fill: #8a9a86; }
+.hero[data-sky="dusk"] .lede { color: #4a4740; }
+
+/* night: deep blue sky, moon, stars and fireflies */
+.hero[data-sky="night"] { background: linear-gradient(180deg, #0f1a24 0%, #172836 45%, #213a42 80%, #2c4a3f 100%); }
+.hero[data-sky="night"]::before { background: radial-gradient(closest-side, rgba(220, 228, 240, .1), rgba(220, 228, 240, 0)); }
+.hero[data-sky="night"] .hills .h1 { fill: #3d5a4d; }
+.hero[data-sky="night"] .hills .h2 { fill: #2a4338; }
+.hero[data-sky="night"] h1 { color: var(--paper); }
+.hero[data-sky="night"] h1 em { color: #eaa58e; }
+.hero[data-sky="night"] .eyebrow { color: #eaa58e; }
+.hero[data-sky="night"] .lede { color: rgba(243, 239, 231, .86); }
+.hero[data-sky="night"] .definition { color: #b8d0c3; border-color: rgba(184, 208, 195, .45); }
+.hero[data-sky="night"] .definition .acronym b { color: #f0b49f; }
+.hero[data-sky="night"] .btn-link { color: var(--paper); border-color: rgba(243, 239, 231, .45); }
+.hero[data-sky="night"] .btn-link:hover { color: #fff; border-color: #fff; }
+.hero[data-sky="night"] .hero-breath figcaption { color: rgba(243, 239, 231, .75); }
+.hero[data-sky="night"] .breath-caption { color: var(--paper); }
+.hero[data-sky="night"] .breath-dots i { border-color: #b8d0c3; }
+.hero[data-sky="night"] .breath-dots i.is-done { background: #b8d0c3; }
+.hero[data-sky="night"] .breath-timer .track { stroke: rgba(243, 239, 231, .18); }
+.hero[data-sky="night"] .breath-timer .progress { stroke: #9cc3b0; }
+.hero[data-sky="night"] .breath[data-phase="hold"] .breath-timer .progress { stroke: #eaa58e; }
+.hero[data-sky="night"] .breath[data-phase="out"] .breath-timer .progress { stroke: #e2c27a; }
+.hero[data-sky="night"] .breath[data-phase="rest"] .breath-timer .progress { stroke: rgba(243, 239, 231, .4); }
+.hero[data-sky="night"] .breath-halo { background: radial-gradient(closest-side, rgba(156, 195, 176, .2), rgba(156, 195, 176, 0) 75%); }
+.hero[data-sky="night"] .bloom i { background: radial-gradient(circle at 50% 28%, rgba(160, 200, 182, .42), rgba(90, 140, 120, .46) 70%); }
+.hero[data-sky="night"] .btn:focus-visible, .hero[data-sky="night"] .breath:focus-visible { outline-color: #eaa58e; }
 
 .sky-moon {
   position: absolute; z-index: 1; top: clamp(5.5rem, 10vw, 7.5rem); right: clamp(1.5rem, 6vw, 6rem);
-  width: 46px; height: 46px; border-radius: 50%;
-  background: radial-gradient(circle at 38% 36%, #fffdf6, #efe7d2 70%);
-  box-shadow: 0 0 0 10px rgba(255, 253, 246, .25), 0 0 60px 18px rgba(255, 250, 232, .55);
-  opacity: 0; transform: translateY(14px); transition: opacity 2s var(--ease), transform 2s var(--ease);
+  width: 54px; height: 54px; border-radius: 50%;
+  background: radial-gradient(circle at 38% 36%, #fffdf3, #efe6cc 70%);
+  box-shadow: 0 0 0 12px rgba(255, 250, 225, .05), 0 0 70px 20px rgba(255, 246, 214, .22);
+  opacity: 0; transform: translateY(14px); transition: opacity 1.5s var(--ease), transform 1.5s var(--ease);
   pointer-events: none;
 }
 .hero[data-sky="night"] .sky-moon { opacity: 1; transform: none; }
-/* a crescent: the moon's shadow side */
+/* a crescent: the moon's shadow side, the same colour as the sky behind it */
 .sky-moon::after {
-  content: ""; position: absolute; inset: 0; border-radius: 50%;
-  background: #dde0e4; transform: translate(13px, -6px);
+  content: ""; position: absolute; inset: -1px; border-radius: 50%;
+  background: #122030; transform: translate(15px, -7px);
 }
-@media (max-width: 960px) { .sky-moon { width: 34px; height: 34px; } .sky-moon::after { transform: translate(10px, -5px); } }
+@media (max-width: 960px) { .sky-moon { width: 36px; height: 36px; top: 5rem; right: 1.2rem; } .sky-moon::after { transform: translate(10px, -5px); } }
 .consent-btn { margin-top: 1.6rem; }
 
 /* ==========================================================

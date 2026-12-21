@@ -232,8 +232,27 @@
       var count = Math.round(Math.min(45, W / 30));
       motes = [];
       for (var k = 0; k < count; k++) motes.push(newMote(true));
+      makeStars();
     };
     var isNight = function () { return hero && hero.getAttribute("data-sky") === "night"; };
+    var stars = [];
+    var makeStars = function () {
+      stars = [];
+      var n = Math.round(Math.min(90, W / 12));
+      for (var k = 0; k < n; k++) {
+        stars.push({ x: Math.random() * W, y: Math.random() * H * 0.6, r: Math.random() * 1.1 + 0.3, tw: Math.random() * 6.3, sp: Math.random() * 0.02 + 0.005 });
+      }
+    };
+    var drawStars = function () {
+      for (var k = 0; k < stars.length; k++) {
+        var st = stars[k];
+        st.tw += st.sp;
+        ctx.fillStyle = "rgba(240,236,224," + (0.35 + 0.45 * (0.5 + 0.5 * Math.sin(st.tw))).toFixed(3) + ")";
+        ctx.beginPath();
+        ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    };
     var newMote = function (anywhere) {
       return {
         x: Math.random() * W,
@@ -250,6 +269,7 @@
     var frame = function () {
       if (!running) return;
       ctx.clearRect(0, 0, W, H);
+      if (isNight()) drawStars();
       for (var k = 0; k < motes.length; k++) {
         var m = motes[k];
         m.sway += m.swaySpeed;
@@ -262,7 +282,7 @@
           ? m.a * 1.1 * Math.max(0, Math.sin(m.tw * 0.6)) // fireflies blink on and off
           : m.a * 0.55 * (0.6 + 0.4 * Math.sin(m.tw));
         if (night && m.green) m.green = false;
-        var rgb = m.green ? "65,108,92" : "168,127,39"; // brand green / gold
+        var rgb = night ? "246,214,120" : m.green ? "65,108,92" : "168,127,39"; // firefly / brand green / gold
         var g = ctx.createRadialGradient(m.x, m.y, 0, m.x, m.y, m.r * 4);
         g.addColorStop(0, "rgba(" + rgb + "," + alpha + ")");
         g.addColorStop(1, "rgba(" + rgb + ",0)");
