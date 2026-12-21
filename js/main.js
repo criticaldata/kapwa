@@ -73,27 +73,103 @@
   /* ---------- breathing guide ---------- */
   var breath = document.getElementById("breath");
   var word = document.getElementById("breath-word");
+  var countEl = document.getElementById("breath-count");
+  var ring = document.getElementById("breath-progress");
+  var caption = document.getElementById("breath-caption");
+  var dots = document.getElementById("breath-dots");
   if (breath && word) {
     if (reduceMotion) {
+      // a still, half-open flower and plain instructions
+      breath.style.setProperty("--p", "0.6");
       word.textContent = "breathe slowly";
+      countEl.textContent = "";
+      breath.disabled = true;
+      breath.style.cursor = "default";
     } else {
       var phases = [
-        { cls: "is-in",  text: "breathe in",  ms: 4000 },
-        { cls: "is-in",  text: "hold",        ms: 1500 },
-        { cls: "is-out", text: "breathe out", ms: 6000 },
-        { cls: "is-out", text: "rest",        ms: 1200 }
+        { name: "in",   text: "breathe in",  ms: 4000 },
+        { name: "hold", text: "hold",        ms: 2000 },
+        { name: "out",  text: "breathe out", ms: 6000 },
+        { name: "rest", text: "rest",        ms: 1500 }
       ];
-      var i = 0;
-      var step = function () {
-        var p = phases[i];
-        breath.classList.remove("is-in", "is-out");
-        breath.classList.add(p.cls);
-        word.style.opacity = 0;
-        setTimeout(function () { word.textContent = p.text; word.style.opacity = 1; }, 350);
-        i = (i + 1) % phases.length;
-        setTimeout(step, p.ms);
+      var ease = function (x) { return 0.5 - 0.5 * Math.cos(Math.PI * x); };
+      var idx = 0, t = 0, last = 0, paused = false, visible = true;
+      var breaths = 0, shownCount = -1;
+      var dotEls = dots ? dots.querySelectorAll("i") : [];
+
+      var setWord = function (text) {
+        word.classList.add("is-swapping");
+        setTimeout(function () { word.textContent = text; word.classList.remove("is-swapping"); }, 300);
       };
-      step();
+      var ripple = function () {
+        var r = document.createElement("span");
+        r.className = "breath-ripple";
+        r.setAttribute("aria-hidden", "true");
+        breath.appendChild(r);
+        setTimeout(function () { r.remove(); }, 3000);
+      };
+      var onPhase = function () {
+        var ph = phases[idx];
+        breath.dataset.phase = ph.name;
+        setWord(ph.text);
+        if (ph.name === "hold") ripple();
+        if (ph.name === "in" && breaths > 0) updateDots();
+      };
+      var updateDots = function () {
+        for (var k = 0; k < dotEls.length; k++) dotEls[k].classList.toggle("is-done", k < breaths);
+        if (breaths >= 3 && !dots.classList.contains("is-complete")) {
+          dots.classList.add("is-complete");
+          caption.style.opacity = 0;
+          setTimeout(function () {
+            caption.textContent = "Three breaths. Ready when you are.";
+            caption.style.opacity = 1;
+          }, 600);
+        }
+      };
+
+      var breathFrame = function (now) {
+        requestAnimationFrame(breathFrame);
+        var dt = last ? Math.min(now - last, 100) : 0;
+        last = now;
+        // hold still while scrolled out of view, so you come back to where you left off
+        if (!visible) return;
+        if (!paused) t += dt;
+
+        var ph = phases[idx];
+        while (t >= ph.ms) {
+          t -= ph.ms;
+          if (ph.name === "rest") breaths++;
+          idx = (idx + 1) % phases.length;
+          ph = phases[idx];
+          onPhase();
+        }
+
+        var f = t / ph.ms, p;
+        if (ph.name === "in") p = ease(f);
+        else if (ph.name === "hold") p = 1 + 0.02 * Math.sin(f * Math.PI * 4); // a gentle shimmer at the top
+        else if (ph.name === "out") p = 1 - ease(f);
+        else p = 0;
+        breath.style.setProperty("--p", p.toFixed(4));
+        ring.style.strokeDashoffset = (100 * (1 - f)).toFixed(2);
+
+        var secs = Math.ceil((ph.ms - t) / 1000);
+        if (secs !== shownCount) { shownCount = secs; countEl.textContent = paused ? "paused" : secs; }
+      };
+
+      breath.addEventListener("click", function () {
+        paused = !paused;
+        breath.classList.toggle("is-paused", paused);
+        breath.setAttribute("aria-label", paused ? "Breathing guide, paused. Press to resume." : "Breathing guide. Press to pause.");
+        shownCount = -1;
+      });
+
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (e) {
+          visible = e[e.length - 1].isIntersecting;
+        }).observe(breath);
+      }
+      onPhase();
+      requestAnimationFrame(breathFrame);
     }
   }
 

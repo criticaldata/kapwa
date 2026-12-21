@@ -62,14 +62,25 @@
         </div>
 
         <figure class="hero-breath">
-          <div class="breath" id="breath" role="img" aria-label="A circle that slowly grows and shrinks to guide your breathing">
-            <div class="breath-ring"></div>
-            <div class="breath-core"></div>
-            <span class="breath-word" id="breath-word">breathe in</span>
-          </div>
+          <button class="breath" id="breath" type="button" data-phase="in" aria-label="Breathing guide. Press to pause.">
+            <span class="breath-halo" aria-hidden="true"></span>
+            <svg class="breath-timer" viewBox="0 0 100 100" aria-hidden="true">
+              <circle class="track" cx="50" cy="50" r="48"/>
+              <circle class="progress" id="breath-progress" cx="50" cy="50" r="48" pathLength="100"/>
+            </svg>
+            <span class="bloom" aria-hidden="true">
+              <i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i>
+              <i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i>
+            </span>
+            <span class="breath-label" aria-hidden="true">
+              <span class="breath-word" id="breath-word">breathe in</span>
+              <span class="breath-count" id="breath-count">4</span>
+            </span>
+          </button>
           <figcaption>
-            <span>Pause for three breaths before you begin.</span>
-            <span class="legend"><i class="dot dot-green"></i> in as it grows <i class="dot dot-gold"></i> out as it settles</span>
+            <span class="breath-caption" id="breath-caption">Pause for three breaths before you begin.</span>
+            <span class="breath-dots" id="breath-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="breath-hint">The flower opens as you breathe in and closes as you breathe out. Tap it to pause.</span>
           </figcaption>
         </figure>
       </div>

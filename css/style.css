@@ -157,7 +157,7 @@ a:hover { color: var(--ink); }
 /* ==========================================================
    Hero
    ========================================================== */
-.hero { position: relative; overflow: hidden; }
+.hero { position: relative; overflow: hidden; overflow: clip; }
 .hero::before {
   /* soft dawn glow behind the breathing circle */
   content: ""; position: absolute; right: -10%; top: -20%;
@@ -187,41 +187,102 @@ a:hover { color: var(--ink); }
 .definition span { font-weight: 700; }
 .hero-actions { display: flex; gap: 1.8rem; align-items: center; flex-wrap: wrap; }
 
-.hero-breath { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 2.6rem; }
-.hero-breath figcaption { display: flex; flex-direction: column; align-items: center; gap: .5rem; text-align: center; color: var(--muted); font-size: .95rem; }
-.legend { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; justify-content: center; }
-.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
-.dot-green { background: var(--green); }
-.dot-gold { background: var(--gold); margin-left: .8rem; }
+.hero-breath { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 2.4rem; }
+.hero-breath figcaption { display: flex; flex-direction: column; align-items: center; gap: .7rem; text-align: center; color: var(--muted); font-size: .95rem; max-width: 22rem; }
+.breath-caption { font-family: var(--serif); font-style: italic; font-size: 1.2rem; color: var(--ink); transition: opacity .6s; }
+.breath-hint { font-size: .85rem; line-height: 1.5; }
+.breath-dots { display: flex; gap: .55rem; }
+.breath-dots i {
+  width: 9px; height: 9px; border-radius: 50%;
+  border: 1.5px solid var(--green); background: transparent;
+  transition: background .6s var(--ease), transform .6s var(--ease), box-shadow .6s;
+}
+.breath-dots i.is-done { background: var(--green); transform: scale(1.15); }
+.breath-dots.is-complete i { background: var(--gold); border-color: var(--gold); box-shadow: 0 0 0 4px rgba(168, 127, 39, .15); }
 
-.breath { position: relative; width: clamp(220px, 26vw, 300px); aspect-ratio: 1; display: grid; place-items: center; }
-.breath-ring { position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid rgba(32, 35, 31, .22); }
-.breath-ring::before, .breath-ring::after {
-  content: ""; position: absolute; inset: -12%; border-radius: 50%;
-  border: 1px dashed rgba(65, 108, 92, .35);
-  animation: spin 90s linear infinite;
+/* ---------- breathing flower ----------
+   JS sets --p on .breath: 0 = closed seed, 1 = fully open. */
+.breath {
+  --p: 0;
+  position: relative;
+  width: clamp(240px, 28vw, 320px); aspect-ratio: 1;
+  display: grid; place-items: center;
+  padding: 0; border: 0; background: none; cursor: pointer;
+  font: inherit; color: inherit;
+  border-radius: 50%;
+  -webkit-tap-highlight-color: transparent;
 }
-.breath-ring::after { inset: -24%; border-style: solid; border-color: rgba(32, 35, 31, .08); animation-duration: 140s; animation-direction: reverse; }
+.breath:focus-visible { outline-offset: 10px; border-radius: 50%; }
+
+/* slow outer halo that breathes with the flower */
+.breath-halo {
+  position: absolute; inset: -14%; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(65, 108, 92, .16), rgba(65, 108, 92, 0) 75%);
+  transform: scale(calc(.7 + var(--p) * .35));
+  opacity: calc(.4 + var(--p) * .6);
+}
+.breath-halo::before {
+  content: ""; position: absolute; inset: 4%; border-radius: 50%;
+  border: 1px dashed rgba(65, 108, 92, .3);
+  animation: spin 120s linear infinite;
+}
 @keyframes spin { to { transform: rotate(360deg); } }
-.breath-core {
-  width: 44%; aspect-ratio: 1; border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #6f9585, var(--green) 70%);
-  box-shadow: 0 0 0 10px rgba(65, 108, 92, .12);
-  transform: scale(.9);
-  transition: transform 4s cubic-bezier(.45, 0, .55, 1), background 4s, box-shadow 4s;
+
+/* timer ring: shows how far through the current phase you are */
+.breath-timer { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); overflow: visible; }
+.breath-timer circle { fill: none; stroke-width: 1.2; }
+.breath-timer .track { stroke: rgba(32, 35, 31, .12); }
+.breath-timer .progress {
+  stroke: var(--green); stroke-width: 2; stroke-linecap: round;
+  stroke-dasharray: 100; stroke-dashoffset: 100;
+  transition: stroke .8s var(--ease);
 }
-.breath.is-in .breath-core { transform: scale(1.85); box-shadow: 0 0 0 22px rgba(65, 108, 92, .08); }
-.breath.is-out .breath-core {
-  transition-duration: 6s;
-  background: radial-gradient(circle at 35% 30%, #c9a560, var(--gold) 72%);
-  box-shadow: 0 0 0 10px rgba(168, 127, 39, .12);
+.breath[data-phase="hold"] .breath-timer .progress { stroke: var(--terra); }
+.breath[data-phase="out"] .breath-timer .progress { stroke: var(--gold); }
+.breath[data-phase="rest"] .breath-timer .progress { stroke: rgba(32, 35, 31, .35); }
+
+/* eight translucent petals; overlaps deepen where they cross */
+.bloom {
+  position: absolute; inset: 6%;
+  transform: rotate(calc(var(--p) * 60deg)) scale(calc(.92 + var(--p) * .08));
 }
-.breath-word {
-  position: absolute; z-index: 1;
-  color: #fff; font-family: var(--serif); font-style: italic; font-size: 1.3rem;
-  text-shadow: 0 1px 6px rgba(32, 35, 31, .35);
-  transition: opacity .8s;
+.bloom i {
+  position: absolute; left: 28%; top: 28%; width: 44%; height: 44%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 28%, rgba(122, 160, 143, .4), rgba(65, 108, 92, .44) 70%);
+  transform: rotate(calc(var(--i) * 45deg)) translateY(calc(var(--p) * -50%)) scale(calc(.55 + var(--p) * .45));
 }
+/* closed flower glows gold, open flower is green */
+.bloom i::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: radial-gradient(circle at 50% 30%, rgba(220, 184, 108, .62), rgba(168, 127, 39, .58) 75%);
+  opacity: calc(1 - var(--p));
+}
+
+.breath-label {
+  position: relative; z-index: 2;
+  display: flex; flex-direction: column; align-items: center; gap: .1rem;
+  color: #fff; text-shadow: 0 1px 8px rgba(32, 35, 31, .45);
+  pointer-events: none;
+}
+.breath-word { font-family: var(--serif); font-style: italic; font-size: 1.35rem; line-height: 1.1; transition: opacity .35s, transform .35s; }
+.breath-word.is-swapping { opacity: 0; transform: translateY(4px); }
+.breath-count { font-family: var(--sans); font-size: .8rem; font-weight: 700; letter-spacing: .14em; opacity: .85; font-variant-numeric: tabular-nums; }
+
+/* ripple released at the top of each breath */
+.breath-ripple {
+  position: absolute; inset: 8%; border-radius: 50%;
+  border: 1.5px solid rgba(65, 108, 92, .45);
+  pointer-events: none;
+  animation: ripple 2.8s var(--ease) forwards;
+}
+@keyframes ripple {
+  from { transform: scale(1); opacity: 1; }
+  to   { transform: scale(1.45); opacity: 0; }
+}
+
+.breath.is-paused .bloom { filter: saturate(.4); }
+.breath.is-paused .breath-halo::before { animation-play-state: paused; }
 
 .hills { position: absolute; left: 0; bottom: -1px; width: 100%; height: clamp(110px, 16vw, 200px); z-index: 1; }
 .hills .h1 { fill: #ccd6c8; }
@@ -324,7 +385,7 @@ a:hover { color: var(--ink); }
 
 /* ---------- dark forest section ---------- */
 .section-forest {
-  position: relative; overflow: hidden;
+  position: relative; overflow: hidden; overflow: clip;
   background: var(--forest); color: #e9ede6; border-top: 0;
 }
 .section-forest h2, .section-forest h3 { color: #fbf8f1; }
