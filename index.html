@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KAPWA · MIT Critical Data</title>
+  <meta name="description" content="KAPWA invites you to listen to someone unlike you and make something together: a story about flourishing, trust, or life with AI.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 58C14 46 10 28 32 6c22 22 18 40 0 52z' fill='%23416c5c'/%3E%3Cpath d='M32 56V18' stroke='%23f3efe7' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- ===== Header ===== -->
+  <header class="nav" id="nav">
+    <a class="brand" href="#top" aria-label="KAPWA home">
+      <svg class="brand-leaf" viewBox="0 0 64 64" aria-hidden="true"><path class="leaf-body" d="M32 58C14 46 10 28 32 6c22 22 18 40 0 52z"/><path class="vein" d="M32 56V18M32 40l-9-7M32 30l8-6"/></svg>
+      <span class="brand-text">
+        <span class="brand-name">Kapwa</span>
+        <span class="brand-sub">Stories across ages</span>
+      </span>
+    </a>
+    <nav id="nav-links" class="nav-links" aria-label="Sections">
+      <a href="#invitation">Invitation</a>
+      <a href="#themes">Themes</a>
+      <a href="#projects">Go deeper</a>
+      <a href="#gather">How we gather</a>
+      <a href="#garden">Stories</a>
+      <a href="#join">Join</a>
+    </nav>
+    <button class="sound" id="sound" aria-pressed="false" title="Play soft forest sound">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10H4z"/><path class="wave" d="M16 9c1.5 1.5 1.5 4.5 0 6M18.5 6.5c3 3 3 8 0 11"/></svg>
+      <span class="sr-only">Toggle ambient sound</span>
+    </button>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">
+      <span class="nav-toggle-label">Menu</span>
+      <span class="bars" aria-hidden="true"><span></span><span></span></span>
+    </button>
+    <span class="nav-rule" aria-hidden="true"></span>
+    <a class="mit-logo" href="https://criticaldata.mit.edu/" aria-label="MIT Critical Data">
+      <img src="https://criticaldata.github.io/agoraworkshop/assets/brand/mit-critical-data.png" alt="MIT Critical Data" height="34">
+    </a>
+  </header>
+
+  <main id="main">
+
+    <!-- ===== Hero ===== -->
+    <section class="hero" id="top">
+      <canvas class="motes" id="motes" aria-hidden="true"></canvas>
+
+      <div class="hero-grid">
+        <div class="hero-text">
+          <p class="eyebrow">MIT Critical Data · Community project</p>
+          <h1>Listen to someone<br><em>unlike you.</em></h1>
+          <p class="lede">KAPWA is an invitation to sit with a person in your life whose world is different from yours, and make something together about flourishing, trust, or life with AI.</p>
+          <p class="definition"><span>kapwa</span> is a Filipino word for the self we share with others.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#invitation">Read the invitation</a>
+            <a class="btn-link" href="prompt-sheet.html">Open the prompt sheet <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+
+        <figure class="hero-breath">
+          <div class="breath" id="breath" role="img" aria-label="A circle that slowly grows and shrinks to guide your breathing">
+            <div class="breath-ring"></div>
+            <div class="breath-core"></div>
+            <span class="breath-word" id="breath-word">breathe in</span>
+          </div>
+          <figcaption>
+            <span>Pause for three breaths before you begin.</span>
+            <span class="legend"><i class="dot dot-green"></i> in as it grows <i class="dot dot-gold"></i> out as it settles</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <svg class="hills" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+        <path class="h1" d="M0 120 C180 70 320 95 470 70 C640 40 760 92 920 80 C1090 66 1240 30 1440 60 L1440 220 L0 220Z"/>
+        <path class="h2" d="M0 160 C160 130 300 150 460 132 C640 110 780 152 960 140 C1130 128 1280 100 1440 118 L1440 220 L0 220Z"/>
+        <path class="h3" d="M0 196 C200 178 360 196 560 184 C760 172 900 196 1100 190 C1250 185 1350 176 1440 178 L1440 220 L0 220Z"/>
+      </svg>
+    </section>
+
+    <!-- ===== 01 The invitation ===== -->
+    <section class="section" id="invitation">
+      <div class="split">
+        <div class="split-side reveal">
+          <p class="eyebrow">01 / The invitation</p>
+          <h2>Collect a story from someone in your life who is unlike you.</h2>
+          <p class="side-note">Everyone who joins KAPWA, new or waiting, starts here. Their view is the point. Yours comes along with it.</p>
+          <p class="side-quiet">This is not a race and nothing here is graded. What we hope you gain is a conversation you would not have had otherwise.</p>
+        </div>
+
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step-n">01</span>
+            <div>
+              <h3>Choose someone</h3>
+              <p>A parent or grandparent. A teacher. The person who runs the school cafeteria, a cleaner, a neighbor, a schoolmate two years older. Anyone who sees the world differently from you.</p>
+            </div>
+          </li>
+          <li class="step reveal">
+            <span class="step-n">02</span>
+            <div>
+              <h3>Choose a theme</h3>
+              <p>What flourishing means to them. What trust means to them. Or a story about their experience with AI, about health or anything else. Pick one, or more if you want to.</p>
+            </div>
+          </li>
+          <li class="step reveal">
+            <span class="step-n">03</span>
+            <div>
+              <h3>Make it together</h3>
+              <p>The other person is a co-creator, not a subject. The piece comes from the two of you, and you share it as a pair.</p>
+            </div>
+          </li>
+          <li class="step reveal">
+            <span class="step-n">04</span>
+            <div>
+              <h3>Any form but a plain interview</h3>
+              <p>A video, a song, a dance, a haiku, a story told while one of you plays an instrument, in any language or dialect. Please skip the sit-down question-and-answer recording. Nobody wants to listen to that one.</p>
+            </div>
+          </li>
+          <li class="step reveal">
+            <span class="step-n">05</span>
+            <div>
+              <h3>Use your own voice</h3>
+              <p>Don't try to sound like an academic, and don't try to sound like someone from MIT. The mask is less interesting than you are.</p>
+            </div>
+          </li>
+          <li class="step reveal">
+            <span class="step-n">06</span>
+            <div>
+              <h3>Write a short reflection</h3>
+              <p>A few lines on what you heard that surprised you. The skills here are listening and storytelling, and the aim is to grow as a person more than as a scientist.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== 02 Themes ===== -->
+    <section class="section section-tint" id="themes">
+      <div class="section-head reveal">
+        <p class="eyebrow">02 / Three themes</p>
+        <h2>Pick the one that <em>pulls at you.</em></h2>
+        <p class="intro">Each theme has its own site, where stories from around the world are gathered. Over time we look for patterns across ages, places and cultures, and turn them into templates that each community can reshape for itself. A template is a starting point, not a rule.</p>
+      </div>
+
+      <div class="themes">
+        <article class="theme reveal">
+          <div class="theme-art" aria-hidden="true">
+            <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" class="bg"/><path d="M60 98V56" class="stem"/><path d="M60 70c-14-2-24-12-26-26 14 2 24 12 26 26z" class="leaf"/><path d="M60 62c14-2 24-12 26-26-14 2-24 12-26 26z" class="leaf"/><circle cx="60" cy="40" r="10" class="bloom"/></svg>
+          </div>
+          <p class="theme-sub">Flourishing as an Infrastructure</p>
+          <h3>Flourishing</h3>
+          <p>What does it mean to live well? Flourishing for a sixteen-year-old may look nothing like flourishing for someone who has raised children or worked forty years. We want systems designed with that in mind from the start.</p>
+          <ul class="sparks">
+            <li>When did you last feel fully alive?</li>
+            <li>What did flourishing look like when you were my age?</li>
+          </ul>
+          <a class="theme-link" data-site="flourishing" href="#">Visit the flourishing site</a>
+        </article>
+
+        <article class="theme reveal">
+          <div class="theme-art" aria-hidden="true">
+            <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" class="bg"/><path d="M30 92c10-24 50-24 60 0" class="ground"/><path d="M60 92V44" class="stem"/><path d="M60 44c-16 0-26-10-26-24 16 0 26 10 26 24zM60 44c16 0 26-10 26-24-16 0-26 10-26 24z" class="leaf"/><path d="M44 92c4-10 12-14 16-14s12 4 16 14" class="root"/></svg>
+          </div>
+          <p class="theme-sub">Trust as an Infrastructure</p>
+          <h3>Trust</h3>
+          <p>A patient lets a surgeon they met an hour ago operate on them, because a whole institution stands behind that surgeon. What does trust mean to someone in a nursing home in their nineties, or to a middle schooler in Nairobi?</p>
+          <ul class="sparks">
+            <li>Who did you trust first, and why?</li>
+            <li>What would it take for you to trust a machine?</li>
+          </ul>
+          <a class="theme-link" data-site="trust" href="#">Visit the trust site</a>
+        </article>
+
+        <article class="theme reveal">
+          <div class="theme-art" aria-hidden="true">
+            <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" class="bg"/><path d="M24 74c12-10 24-10 36 0s24 10 36 0" class="water"/><path d="M24 88c12-10 24-10 36 0s24 10 36 0" class="water"/><circle cx="60" cy="42" r="14" class="bloom"/><path d="M60 20v-6M82 42h6M32 42h-6M76 26l4-4M44 26l-4-4" class="ray"/></svg>
+          </div>
+          <p class="theme-sub">Stories and experiences with AI</p>
+          <h3>Life with AI</h3>
+          <p>How are people around you living with AI, in health care or anywhere else? We want raw stories with feeling in them, gathered from around the world, so we can see how attitudes change over time.</p>
+          <ul class="sparks">
+            <li>When did AI surprise you, help you, or let you down?</li>
+            <li>What worries you about it, and what doesn't?</li>
+          </ul>
+          <a class="theme-link" data-site="aiStories" href="#">Visit the AI stories site</a>
+        </article>
+      </div>
+
+      <div class="sheet-callout reveal">
+        <div>
+          <h3>A prompt sheet, with no script</h3>
+          <p>One page that explains why we're doing this and shows a few examples. You write your own questions, because working out what to ask is part of what you learn.</p>
+        </div>
+        <a class="btn" href="prompt-sheet.html">Open the prompt sheet</a>
+      </div>
+    </section>
+
+    <!-- ===== 03 Research projects ===== -->
+    <section class="section" id="projects">
+      <div class="section-head reveal">
+        <p class="eyebrow">03 / If you want to go deeper</p>
+        <h2>Three research projects that need <em>curiosity more than expertise.</em></h2>
+        <p class="intro">Once your story is underway, you can join one of these. Each asks the same question in a different way: behind every answer, who is speaking, and who is left out?</p>
+      </div>
+
+      <div class="projects">
+        <article class="project reveal">
+          <h3>SALAMIN</h3>
+          <p class="project-q">Who is behind the answer?</p>
+          <p>Take a guideline or an AI answer and trace it back. SALAMIN pulls the studies it cites, including their supplements, and lists who the patients were in the words each paper used, without folding them into neat categories. Then it looks at the authors. How many of the people writing tuberculosis guidelines live where tuberculosis is common? How many of the authors on menopause research are women?</p>
+          <p class="project-note">You would check SALAMIN's work as a human validator and come up with questions of your own. There are hundreds to ask.</p>
+        </article>
+
+        <article class="project reveal">
+          <h3>WorldMedQA</h3>
+          <p class="project-q">What does a health system think matters?</p>
+          <p>Medical licensing exam questions from about 40 countries, kept in their original languages. The share of questions about women, older adults or children says something about how each health system sees them. The first paper from this collection looked at how pain is represented.</p>
+          <p class="project-note">You would pick a lens, say women's health in Korea compared with France, and see what the questions reveal.</p>
+        </article>
+
+        <article class="project reveal">
+          <h3>QISSA</h3>
+          <p class="project-q">What does AI lose when it summarizes?</p>
+          <p>AI scribes now listen to doctor visits and write the notes, and early studies show they make more mistakes when a patient has an accent. QISSA uses verbal autopsy interviews from the Philippines, Mexico and India, where relatives describe a death that happened far from any hospital. We give the transcripts in Tagalog, Spanish and Hindi to language models and see what they invent and what they drop.</p>
+          <p class="project-note">You would compare model summaries across languages and help name what went missing.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== 04 How we gather ===== -->
+    <section class="section section-forest" id="gather">
+      <svg class="leaf-mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 58C14 46 10 28 32 6c22 22 18 40 0 52z"/></svg>
+      <div class="section-head reveal">
+        <p class="eyebrow">04 / How we gather</p>
+        <h2>Check-ins <em>instead of deadlines.</em></h2>
+        <p class="intro">Our last cohort taught us a few things. Here is how we work now.</p>
+      </div>
+
+      <div class="ways">
+        <div class="way reveal">
+          <h3>Mixed teams</h3>
+          <p>No team is made only of high school students. You work alongside other members of MIT Critical Data, because the community is the reason to be here, and AI is a poor substitute for it.</p>
+        </div>
+        <div class="way reveal">
+          <h3>Sharing circles</h3>
+          <p>Every few weeks the moderators host a live call. Each group says where it is and what it has learned. You choose when you'll have something to bring.</p>
+        </div>
+        <div class="way reveal">
+          <h3>A window, not a due date</h3>
+          <p>Each group gets a stretch of time. What we look for is effort, whatever state the work is in.</p>
+        </div>
+        <div class="way reveal">
+          <h3>Learning before output</h3>
+          <p>We ask "what did you learn?" before "what did you make?" Questions about which journal to target can wait. Let the project settle in first.</p>
+        </div>
+        <div class="way reveal">
+          <h3>Your own pace</h3>
+          <p>Some groups race ahead and some go quiet for a while. Both are fine. Nobody will chase you.</p>
+        </div>
+        <div class="way reveal">
+          <h3>Bring someone along</h3>
+          <p>One of our regular calls is set aside for you to bring a family member or friend. It will have a date, so it actually happens.</p>
+        </div>
+      </div>
+
+      <div class="roots reveal">
+        <p class="roots-lead">We test each part of the program against three conditions from self-determination theory (Deci and Ryan).</p>
+        <div class="root-row">
+          <div class="root"><span class="root-word">Choice</span><span>Do you have real choices?</span></div>
+          <div class="root"><span class="root-word">Connection</span><span>Are you growing closer to others?</span></div>
+          <div class="root"><span class="root-word">Growth</span><span>Are you gaining skills?</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 05 Consent and care ===== -->
+    <section class="section" id="care">
+      <div class="split">
+        <div class="split-side reveal">
+          <p class="eyebrow">05 / Consent and care</p>
+          <h2>Every story belongs to the people in it.</h2>
+          <p class="side-note">Stories are shared on a public website, and many involve minors, family members or school staff. Before anything is recorded or posted, make sure of the following.</p>
+        </div>
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step-n">i.</span>
+            <div>
+              <h3>Agree to record</h3>
+              <p>Both people agree to be recorded, written about or filmed before you start. If either of you is under 18, a parent or guardian agrees too.</p>
+            </div>
+          </li>
+          <li class="step reveal">
+            <span class="step-n">ii.</span>
+            <div>
+              <h3>Agree to share</h3>
+              <p>Agreeing to be recorded is not the same as agreeing to be shown publicly. Ask separately, and only share what both of you have said yes to. Leave out last names, schools and anything else that identifies someone unless they want it in.</p>
+            </div>
+          </li>
+          <li class="step reveal">
+            <span class="step-n">iii.</span>
+            <div>
+              <h3>Withdraw any time</h3>
+              <p>Either person can ask for a story to be taken down at any time, without giving a reason. A moderator will remove it.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== 06 Story garden ===== -->
+    <section class="section section-tint" id="garden">
+      <div class="section-head reveal">
+        <p class="eyebrow">06 / The story garden</p>
+        <h2>Stories made <em>in pairs.</em></h2>
+        <p class="intro">Each piece here was made by two people. Filter by theme, or just wander.</p>
+      </div>
+
+      <div class="filters reveal" role="group" aria-label="Filter stories by theme">
+        <button class="chip is-on" data-filter="all" aria-pressed="true">All</button>
+        <button class="chip" data-filter="flourishing" aria-pressed="false">Flourishing</button>
+        <button class="chip" data-filter="trust" aria-pressed="false">Trust</button>
+        <button class="chip" data-filter="ai" aria-pressed="false">Life with AI</button>
+      </div>
+
+      <div class="stories" id="stories"></div>
+
+      <div class="empty reveal" id="stories-empty" hidden>
+        <svg viewBox="0 0 120 80" aria-hidden="true"><path d="M10 70h100" class="soil"/><path d="M60 70V44" class="stem"/><path d="M60 52c-10 0-16-6-16-14 10 0 16 6 16 14zM60 48c10 0 16-6 16-14-10 0-16 6-16 14z" class="leaf"/></svg>
+        <p>The first seeds are still in the ground. Stories will start appearing here from February.</p>
+      </div>
+    </section>
+
+    <!-- ===== 07 Seasons ===== -->
+    <section class="section" id="seasons">
+      <div class="split">
+        <div class="split-side reveal">
+          <p class="eyebrow">07 / The path ahead</p>
+          <h2>How the season unfolds.</h2>
+          <p class="side-note">These dates are a rough plan and may shift.</p>
+        </div>
+        <ol class="seasons">
+          <li class="season reveal"><span class="when">Late December</span><span class="what">The interest form, project menu and prompt sheet are drafted.</span></li>
+          <li class="season reveal"><span class="when">Early January</span><span class="what">The interest form opens to new members, waiting members and the wider MIT Critical Data community.</span></li>
+          <li class="season reveal"><span class="when">Mid-January</span><span class="what">Moderators form mixed teams. High school teachers are invited to help shape the activity.</span></li>
+          <li class="season reveal"><span class="when">Late January</span><span class="what">The first sharing call, and the call where you bring someone along.</span></li>
+          <li class="season reveal"><span class="when">February</span><span class="what">The first stories appear in the garden.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== Join ===== -->
+    <section class="join" id="join">
+      <div class="join-inner reveal">
+        <p class="eyebrow">Join us</p>
+        <h2>Tell us where you'd like <em>to begin.</em></h2>
+        <p class="join-lead">The interest form is short. It asks:</p>
+        <ol class="join-qs">
+          <li>Which theme or research project draws you, and why?</li>
+          <li>Who in your life would you want to talk with?</li>
+          <li>What do you hope to learn? Something you want to understand, not something you want to produce.</li>
+          <li>When do you think you could bring something to share?</li>
+        </ol>
+        <div class="join-actions">
+          <a class="btn btn-paper" data-link="interestFormUrl" href="#">Fill in the interest form</a>
+          <a class="btn-link btn-link-light" data-link="submitStoryUrl" href="#">Share a finished story</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <svg class="hills hills-foot" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+      <path class="h1" d="M0 60 C200 20 380 50 560 36 C760 20 900 60 1100 48 C1260 38 1360 28 1440 32 L1440 120 L0 120Z"/>
+      <path class="h2" d="M0 92 C220 70 420 92 640 82 C860 72 1040 96 1240 86 C1340 82 1400 80 1440 80 L1440 120 L0 120Z"/>
+    </svg>
+    <div class="footer-inner">
+      <a class="mit-logo" href="https://criticaldata.mit.edu/" aria-label="MIT Critical Data">
+        <img src="https://criticaldata.github.io/agoraworkshop/assets/brand/mit-critical-data.png" alt="MIT Critical Data" height="34">
+      </a>
+      <p>KAPWA is a community project of <a data-link="criticalDataUrl" href="https://criticaldata.mit.edu/">MIT Critical Data</a>.</p>
+      <p class="footer-quiet">Made slowly, together.</p>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/stories.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

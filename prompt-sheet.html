@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prompt sheet · KAPWA</title>
+  <meta name="description" content="A one-page guide, with no script, for making a KAPWA story with someone unlike you.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 58C14 46 10 28 32 6c22 22 18 40 0 52z' fill='%235f7f5a'/%3E%3Cpath d='M32 56V18' stroke='%23eef2ea' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    body { background: var(--paper-2); }
+    .sheet {
+      max-width: 820px; margin: 2.5rem auto 4rem; padding: clamp(2rem, 6vw, 4rem);
+      background: var(--paper); border: 1px solid var(--line);
+    }
+    .sheet-top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 2.4rem; }
+    .back { font-weight: 700; color: var(--ink); text-decoration: none; font-size: .95rem; }
+    .print { font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer; padding: .5rem 1.1rem; border: 1px solid var(--line); background: transparent; color: var(--ink); }
+    .print:hover { background: rgba(157,179,154,.2); }
+    .sheet h1 { font-size: clamp(2.4rem, 6vw, 3.6rem); font-weight: 400; margin-bottom: .2em; }
+    .sheet h2 { font-size: 1.9rem; margin-top: 2.4rem; }
+    .sheet .lead { font-family: var(--serif); font-style: italic; font-size: 1.35rem; color: var(--muted); line-height: 1.45; }
+    .sheet ul { padding-left: 1.2rem; }
+    .sheet li { margin-bottom: .4rem; }
+    .examples { display: grid; gap: 1rem; margin-top: 1rem; }
+    .example { background: var(--white); border: 1px solid var(--line); padding: 1.3rem 1.5rem; border-left: 3px solid var(--sage); }
+    .example strong { font-family: var(--serif); font-size: 1.3rem; font-weight: 600; color: var(--ink); display: block; margin-bottom: .2rem; }
+    .example p { margin: 0; color: var(--muted); font-size: 1rem; }
+    .write-your-own { border: 1px dashed rgba(32,35,31,.3); padding: 1.2rem 1.5rem 2.6rem; margin-top: 1rem; }
+    .write-your-own p { margin: 0 0 .6rem; }
+    .line { border-bottom: 1px solid var(--line); height: 2.2rem; }
+    .checks { list-style: none; padding: 0 !important; }
+    .checks li { padding-left: 2rem; position: relative; }
+    .checks li::before { content: ""; position: absolute; left: 0; top: .3rem; width: 1.05rem; height: 1.05rem; border: 1.5px solid var(--green); border-radius: 2px; }
+    .sheet-foot { margin-top: 2.6rem; padding-top: 1.4rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .95rem; }
+    @media print {
+      body { background: #fff; }
+      body::before { display: none; }
+      .sheet { box-shadow: none; margin: 0; padding: 0; max-width: none; background: #fff; }
+      .sheet-top { display: none; }
+      .sheet h2 { margin-top: 1.4rem; font-size: 1.5rem; }
+      .example { border: 1px solid #ddd; border-left: 3px solid var(--sage); }
+      .write-your-own { padding-bottom: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <main class="sheet">
+    <div class="sheet-top">
+      <a class="back" href="index.html">← Back to KAPWA</a>
+      <button class="print" onclick="window.print()">Print this sheet</button>
+    </div>
+
+    <p class="eyebrow">KAPWA prompt sheet</p>
+    <h1>Make something with someone <em>unlike you.</em></h1>
+    <p class="lead">There is no script here, on purpose. Working out what to ask, and how to listen, is the part you are here to learn.</p>
+
+    <h2>Why we're doing this</h2>
+    <p>We are gathering stories about flourishing, trust and life with AI, across ages, places and cultures. Most of what gets written about these topics comes from a narrow group of people. We want to hear from the people around you: your grandmother, the school custodian, the neighbor who never says much. What you make together joins a public collection, and over time it helps shape how these ideas are designed into real systems.</p>
+
+    <h2>The short version</h2>
+    <ul>
+      <li><strong>Pick a person</strong> whose life or view is different from yours.</li>
+      <li><strong>Pick a theme:</strong> what flourishing means to them, what trust means to them, or a story about their experience with AI.</li>
+      <li><strong>Make it together,</strong> in any form except a plain sit-down interview.</li>
+      <li><strong>Sound like yourself.</strong> Not like an academic, and not like someone from MIT.</li>
+      <li><strong>Add a few lines</strong> on what surprised you.</li>
+    </ul>
+
+    <h2>Three examples to get you thinking</h2>
+    <div class="examples">
+      <div class="example">
+        <strong>A song with a grandfather</strong>
+        <p>He hums a song from his village while his granddaughter asks, between verses, what a good life looked like when he was sixteen. They record it on a phone on the porch, in Ilocano and English.</p>
+      </div>
+      <div class="example">
+        <strong>Haiku with the cafeteria cook</strong>
+        <p>A student spends three lunch breaks talking with the cook about who she trusts and why. They each write a haiku about it and read them aloud to each other.</p>
+      </div>
+      <div class="example">
+        <strong>A two-minute video with an older schoolmate</strong>
+        <p>A senior shows a freshman how she used an AI chatbot when her mom was sick, and what it got wrong. They film it while walking home, and cut it together.</p>
+      </div>
+    </div>
+
+    <h2>Your questions</h2>
+    <p>Write three or four of your own before you meet. Then be ready to drop them when the conversation goes somewhere better.</p>
+    <div class="write-your-own">
+      <p>Questions I want to ask:</p>
+      <div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div>
+    </div>
+
+    <h2>Before you record</h2>
+    <ul class="checks">
+      <li>We both agree to be recorded, filmed or written about.</li>
+      <li>If either of us is under 18, a parent or guardian has agreed too.</li>
+      <li>We have each separately agreed to the piece being shown on a public website, or we have decided to keep it private.</li>
+      <li>We know either of us can ask for it to be taken down at any time.</li>
+    </ul>
+
+    <h2>Afterwards</h2>
+    <p>Write a few lines: what did you hear that surprised you? Then bring what you made, finished or not, to the next sharing call.</p>
+    <div class="write-your-own">
+      <p>What surprised me:</p>
+      <div class="line"></div><div class="line"></div><div class="line"></div>
+    </div>
+
+    <p class="sheet-foot">KAPWA · MIT Critical Data · <span id="submit-note">Ask a moderator where to send your finished piece.</span></p>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script>
+    (function () {
+      var url = (window.KAPWA_CONFIG || {}).submitStoryUrl;
+      if (url) {
+        var note = document.getElementById("submit-note");
+        note.textContent = "Send your finished piece here: ";
+        var a = document.createElement("a");
+        a.href = url; a.textContent = url; a.target = "_blank"; a.rel = "noopener";
+        note.appendChild(a);
+      }
+    })();
+  </script>
+</body>
+</html>
