@@ -17,7 +17,7 @@
     <a class="brand" href="#top" aria-label="KAPWA home">
       <svg class="brand-leaf" viewBox="0 0 64 64" aria-hidden="true"><path class="leaf-body" d="M32 58C14 46 10 28 32 6c22 22 18 40 0 52z"/><path class="vein" d="M32 56V18M32 40l-9-7M32 30l8-6"/></svg>
       <span class="brand-text">
-        <span class="brand-name">Kapwa</span>
+        <span class="brand-name notranslate" translate="no">Kapwa</span>
         <span class="brand-sub">Stories across ages</span>
       </span>
     </a>
@@ -29,6 +29,7 @@
       <a href="#garden">Stories</a>
       <a href="#join">Join</a>
     </nav>
+    <div class="lang-host" data-lang-picker></div>
     <button class="sound" id="sound" aria-pressed="false" title="Play soft forest sound">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10H4z"/><path class="wave" d="M16 9c1.5 1.5 1.5 4.5 0 6M18.5 6.5c3 3 3 8 0 11"/></svg>
       <span class="sr-only">Toggle ambient sound</span>
@@ -39,7 +40,7 @@
     </button>
     <span class="nav-rule" aria-hidden="true"></span>
     <a class="mit-logo" href="https://criticaldata.mit.edu/" aria-label="MIT Critical Data">
-      <img src="https://criticaldata.github.io/agoraworkshop/assets/brand/mit-critical-data.png" alt="MIT Critical Data" height="34">
+      <img src="assets/mit-critical-data.png" alt="MIT Critical Data" width="127" height="34">
     </a>
   </header>
 
@@ -51,7 +52,7 @@
 
       <div class="hero-grid">
         <div class="hero-text">
-          <p class="eyebrow">MIT Critical Data · Community project</p>
+          <p class="eyebrow"><span class="notranslate" translate="no">MIT Critical Data&nbsp;·&nbsp;</span>Community project</p>
           <h1>Listen to someone<br><em>unlike you.</em></h1>
           <p class="lede">KAPWA is an invitation to sit with a person in your life whose world is different from yours, and make something together about flourishing, trust, or life with AI.</p>
           <p class="definition"><span>kapwa</span> is a Filipino word for the self we share with others.</p>
@@ -73,7 +74,14 @@
               <i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i>
             </span>
             <span class="breath-label" aria-hidden="true">
-              <span class="breath-word" id="breath-word">breathe in</span>
+              <span class="breath-words" id="breath-word">
+                <span class="breath-word is-on" data-phase="in">breathe in</span>
+                <span class="breath-word" data-phase="hold">hold</span>
+                <span class="breath-word" data-phase="out">breathe out</span>
+                <span class="breath-word" data-phase="rest">rest</span>
+                <span class="breath-word" data-phase="still">breathe slowly</span>
+                <span class="breath-word breath-paused" data-phase="paused">paused</span>
+              </span>
               <span class="breath-count" id="breath-count">4</span>
             </span>
           </button>
@@ -221,21 +229,21 @@
 
       <div class="projects">
         <article class="project reveal">
-          <h3>SALAMIN</h3>
+          <h3 class="notranslate" translate="no">SALAMIN</h3>
           <p class="project-q">Who is behind the answer?</p>
           <p>Take a guideline or an AI answer and trace it back. SALAMIN pulls the studies it cites, including their supplements, and lists who the patients were in the words each paper used, without folding them into neat categories. Then it looks at the authors. How many of the people writing tuberculosis guidelines live where tuberculosis is common? How many of the authors on menopause research are women?</p>
           <p class="project-note">You would check SALAMIN's work as a human validator and come up with questions of your own. There are hundreds to ask.</p>
         </article>
 
         <article class="project reveal">
-          <h3>WorldMedQA</h3>
+          <h3 class="notranslate" translate="no">WorldMedQA</h3>
           <p class="project-q">What does a health system think matters?</p>
           <p>Medical licensing exam questions from about 40 countries, kept in their original languages. The share of questions about women, older adults or children says something about how each health system sees them. The first paper from this collection looked at how pain is represented.</p>
           <p class="project-note">You would pick a lens, say women's health in Korea compared with France, and see what the questions reveal.</p>
         </article>
 
         <article class="project reveal">
-          <h3>QISSA</h3>
+          <h3 class="notranslate" translate="no">QISSA</h3>
           <p class="project-q">What does AI lose when it summarizes?</p>
           <p>AI scribes now listen to doctor visits and write the notes, and early studies show they make more mistakes when a patient has an accent. QISSA uses verbal autopsy interviews from the Philippines, Mexico and India, where relatives describe a death that happened far from any hospital. We give the transcripts in Tagalog, Spanish and Hindi to language models and see what they invent and what they drop.</p>
           <p class="project-note">You would compare model summaries across languages and help name what went missing.</p>
@@ -433,7 +441,7 @@
     </svg>
     <div class="footer-inner">
       <a class="mit-logo" href="https://criticaldata.mit.edu/" aria-label="MIT Critical Data">
-        <img src="https://criticaldata.github.io/agoraworkshop/assets/brand/mit-critical-data.png" alt="MIT Critical Data" height="34">
+        <img src="assets/mit-critical-data.png" alt="MIT Critical Data" width="127" height="34">
       </a>
       <p>KAPWA is a community project of <a data-link="criticalDataUrl" href="https://criticaldata.mit.edu/">MIT Critical Data</a>.</p>
       <p class="footer-quiet">Made slowly, together.</p>
@@ -441,6 +449,7 @@
   </footer>
 
   <script src="js/config.js"></script>
+  <script src="js/translate.js"></script>
   <script src="js/stories.js"></script>
   <script src="js/main.js"></script>
 </body>

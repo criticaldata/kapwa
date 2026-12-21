@@ -62,7 +62,7 @@
   <main class="sheet">
     <div class="sheet-top">
       <a class="back" href="index.html">← Back to KAPWA</a>
-      <button class="print" onclick="window.print()">Print this menu</button>
+      <div class="sheet-actions"><span data-lang-picker></span><button class="print" onclick="window.print()">Print this menu</button></div>
     </div>
 
     <p class="eyebrow">KAPWA project menu</p>
@@ -107,21 +107,21 @@
       <div class="menu">
         <article class="item">
           <span class="kicker">Research</span>
-          <h3>SALAMIN</h3>
+          <h3 class="notranslate" translate="no">SALAMIN</h3>
           <p class="q">Who is behind the answer?</p>
           <p>Trace a medical guideline or an AI answer back to the studies it rests on. Who were the patients? Who were the authors, and where are they from? You'd also check the tool's work by hand.</p>
           <p class="fit"><strong>Good fit if</strong> you like asking "says who?" and digging through sources.</p>
         </article>
         <article class="item">
           <span class="kicker">Research</span>
-          <h3>WorldMedQA</h3>
+          <h3 class="notranslate" translate="no">WorldMedQA</h3>
           <p class="q">What does a health system think matters?</p>
           <p>Medical exam questions from about 40 countries, in their original languages. Compare how often they cover women, children or older adults, and what that says about each country.</p>
           <p class="fit"><strong>Good fit if</strong> you speak another language or love comparing countries.</p>
         </article>
         <article class="item">
           <span class="kicker">Research</span>
-          <h3>QISSA</h3>
+          <h3 class="notranslate" translate="no">QISSA</h3>
           <p class="q">What does AI lose when it summarizes?</p>
           <p>Give AI interviews from families in the Philippines, Mexico and India, in Tagalog, Spanish and Hindi, and see what the summaries invent or leave out.</p>
           <p class="fit"><strong>Good fit if</strong> you're interested in language, culture or how AI makes mistakes.</p>
@@ -156,6 +156,7 @@
   </main>
 
   <script src="js/config.js"></script>
+  <script src="js/translate.js"></script>
   <script>
     (function () {
       var url = (window.KAPWA_CONFIG || {}).interestFormUrl;

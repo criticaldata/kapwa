@@ -32,6 +32,33 @@
     });
   }
 
+  /* ---------- fold the links into "Menu" when they don't fit ----------
+     Translated labels are often longer than the English ones, so this is
+     measured rather than set at a fixed width. */
+  var fitQueued = false;
+  function fitNav() {
+    fitQueued = false;
+    nav.classList.remove("is-compact");
+    if (nav.scrollWidth > nav.clientWidth + 1) nav.classList.add("is-compact");
+    else if (links) {
+      links.classList.remove("is-open");
+      if (toggle) toggle.setAttribute("aria-expanded", "false");
+    }
+  }
+  function queueFit() {
+    if (fitQueued) return;
+    fitQueued = true;
+    requestAnimationFrame(fitNav);
+  }
+  window.addEventListener("resize", queueFit);
+  window.addEventListener("load", queueFit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(queueFit);
+  if ("MutationObserver" in window) {
+    // Google Translate rewrites the link text in place
+    new MutationObserver(queueFit).observe(nav, { childList: true, characterData: true, subtree: true });
+  }
+  fitNav();
+
   /* ---------- links from config ---------- */
   function pending(el, label) {
     el.classList.add("is-pending");
@@ -77,11 +104,18 @@
   var ring = document.getElementById("breath-progress");
   var caption = document.getElementById("breath-caption");
   var dots = document.getElementById("breath-dots");
+  // All the phase words are in the page from the start (so a translated page
+  // translates them too); this just shows the one for the current phase.
+  function showWord(name) {
+    if (!word) return;
+    var all = word.querySelectorAll(".breath-word:not(.breath-paused)");
+    for (var k = 0; k < all.length; k++) all[k].classList.toggle("is-on", all[k].getAttribute("data-phase") === name);
+  }
   if (breath && word) {
     if (reduceMotion) {
       // a still, half-open flower and plain instructions
       breath.style.setProperty("--p", "0.6");
-      word.textContent = "breathe slowly";
+      showWord("still");
       countEl.textContent = "";
       breath.disabled = true;
       breath.style.cursor = "default";
@@ -97,10 +131,7 @@
       var breaths = 0, shownCount = -1;
       var dotEls = dots ? dots.querySelectorAll("i") : [];
 
-      var setWord = function (text) {
-        word.classList.add("is-swapping");
-        setTimeout(function () { word.textContent = text; word.classList.remove("is-swapping"); }, 300);
-      };
+      var setWord = function (name) { showWord(name); };
       var ripple = function () {
         var r = document.createElement("span");
         r.className = "breath-ripple";
@@ -111,7 +142,7 @@
       var onPhase = function () {
         var ph = phases[idx];
         breath.dataset.phase = ph.name;
-        setWord(ph.text);
+        setWord(ph.name);
         if (ph.name === "hold") ripple();
         if (ph.name === "in" && breaths > 0) updateDots();
       };
@@ -153,12 +184,13 @@
         ring.style.strokeDashoffset = (100 * (1 - f)).toFixed(2);
 
         var secs = Math.ceil((ph.ms - t) / 1000);
-        if (secs !== shownCount) { shownCount = secs; countEl.textContent = paused ? "paused" : secs; }
+        if (secs !== shownCount) { shownCount = secs; countEl.textContent = paused ? "" : secs; }
       };
 
       breath.addEventListener("click", function () {
         paused = !paused;
         breath.classList.toggle("is-paused", paused);
+        word.classList.toggle("is-paused", paused);
         breath.setAttribute("aria-label", paused ? "Breathing guide, paused. Press to resume." : "Breathing guide. Press to pause.");
         shownCount = -1;
       });

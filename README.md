@@ -14,6 +14,8 @@ css/style.css       all styles
 js/config.js        links: interest form, story submission, the three sister sites
 js/stories.js       the stories shown in the garden
 js/main.js          behaviour: breathing guide, scroll reveals, story filter, ambient sound
+js/translate.js     language picker and "read this in your language?" suggestion
+assets/             the MIT Critical Data logo
 ```
 
 ## Run it locally
@@ -27,6 +29,12 @@ python3 -m http.server 8000
 ## Publish with GitHub Pages
 
 In the repo settings, open Pages and choose "Deploy from a branch", branch `main`, folder `/ (root)`.
+
+## Translation
+
+The globe button in the header (and on the two printable pages) translates the page with Google Translate. Google's script only loads after someone picks a language, so English visitors load nothing from Google. If a visitor's browser prefers a language other than English, a small note offers to translate the page; closing it is remembered. The choice carries across all three pages.
+
+Machine translation makes mistakes, and the note says so. Words that should never be translated (the Kapwa wordmark, SALAMIN, WorldMedQA, QISSA) carry `translate="no"`. To add or remove a language, edit the `LANGS` list at the top of `js/translate.js`.
 
 ## Common edits
 
